@@ -242,7 +242,7 @@ td.l1{color:var(--warn);font-weight:600} td.l2{color:var(--crit);font-weight:700
 </head>
 <body>
 <header>
-  <div class="brand"><h1>On-Call Posture Decision Aid</h1><span class="sub">45th Weather Squadron · KSC &amp; CCSFS threat outlook</span></div>
+  <div class="brand"><h1>On-Call Posture Decision Aid</h1><span class="sub">KSC &amp; CCSFS threat outlook</span></div>
   <div class="win" aria-label="Decision window">
     <label for="wStart">From</label><input type="date" id="wStart">
     <label for="wEnd">through</label><input type="date" id="wEnd">
@@ -910,7 +910,7 @@ function summaryText(days){
   if(notes.length){ lines.push("Forecaster notes:"); for(const n of notes) lines.push("  • "+n); }
   if(REMARKS.trim()) lines.push("Remarks: "+REMARKS.trim());
   const dt=Math.min(...["grid","alerts","spc"].map(k=>SRC[k]&&SRC[k].st==="ok"? SRC[k].t : Infinity));
-  lines.push(`Data: NWS, SPC, NHC, GFS${Number.isFinite(dt)? " as of "+fZ(dt) : ""}. On-Call Posture Decision Aid, 45 WS.`);
+  lines.push(`Data: NWS, SPC, NHC, GFS${Number.isFinite(dt)? " as of "+fZ(dt) : ""}. On-Call Posture Decision Aid.`);
   return lines.join("\n"); }
 function renderSummary(days){ const box=$("#sumText"); const txt=summaryText(days); box.value=txt; $("#sumPrint").textContent=txt; box.rows=Math.min(18, Math.max(6, txt.split("\n").length+1)); }
 $("#sumRemarks").value=REMARKS;
